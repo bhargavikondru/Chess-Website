@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Champs Chess Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="60" height="60" viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#1a1a2e;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#16213e;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="pawnGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#2E7D32;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="48" fill="url(#logoGradient)" stroke="#4CAF50" stroke-width="3"/>
+                    <!-- Green Pawn -->
+                    <circle cx="50" cy="25" r="6" fill="url(#pawnGradient)"/>
+                    <path d="M 44 31 Q 44 33 46 35 L 46 48 Q 46 51 44 53 L 44 56 L 56 56 L 56 53 Q 54 51 54 48 L 54 35 Q 56 33 56 31 Z" fill="url(#pawnGradient)"/>
+                    <ellipse cx="50" cy="56" rx="9" ry="2.5" fill="url(#pawnGradient)"/>
+                    <path d="M 41 56 L 41 60 L 59 60 L 59 56 Z" fill="url(#pawnGradient)"/>
+                    <!-- Text inside logo -->
+                    <text x="50" y="72" font-family="Arial" font-size="8" font-weight="bold" fill="#4CAF50" text-anchor="middle">FUTURE</text>
+                    <text x="50" y="82" font-family="Arial" font-size="8" font-weight="bold" fill="#4CAF50" text-anchor="middle">CHAMPS</text>
+                </svg>
+                <span>Future Champs Chess Academy</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#chess" class="nav-link">Play Chess</a></li>
+                <li><a href="#lessons" class="nav-link">Lessons</a></li>
+                <li><a href="#puzzles" class="nav-link">Puzzles</a></li>
+                <li><a href="#students" class="nav-link">Students</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#login" class="nav-link">Login</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Future Champs Chess Academy</h1>
+            <p class="hero-subtitle">Building Tomorrow's Chess Champions Today</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('chess')">
+                    <i class="fas fa-chess"></i> Play Now
+                </button>
+                <button class="btn btn-secondary" onclick="scrollToSection('contact')">
+                    <i class="fas fa-envelope"></i> Book a Lesson
+                </button>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3>500+</h3>
+                <p>Students Trained</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-trophy"></i>
+                <h3>50+</h3>
+                <p>Tournament Winners</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <h3>8+</h3>
+                <p>Years Experience</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chess Board Section -->
+    <section id="chess" class="chess-section">
+        <div class="container">
+            <h2 class="section-title">Interactive Chess Board</h2>
+            <p class="section-subtitle">Practice and analyze games with drag & drop pieces</p>
+            
+            <div class="chess-container">
+                <div class="chess-sidebar">
+                    <div class="control-panel">
+                        <h3><i class="fas fa-gamepad"></i> Game Controls</h3>
+                        <button class="control-btn" onclick="newGame()">
+                            <i class="fas fa-plus"></i> New Game
+                        </button>
+                        <button class="control-btn" onclick="undoMove()">
+                            <i class="fas fa-undo"></i> Undo Move
+                        </button>
+                        <button class="control-btn" onclick="flipBoard()">
+                            <i class="fas fa-sync"></i> Flip Board
+                        </button>
+                        <button class="control-btn" onclick="resetCamera()">
+                            <i class="fas fa-video"></i> Reset View
+                        </button>
+                    </div>
+
+                    <div class="game-info">
+                        <h3><i class="fas fa-info-circle"></i> Game Info</h3>
+                        <div class="turn-indicator" id="turnIndicator">
+                            <i class="fas fa-circle"></i> White to move
+                        </div>
+                        <div class="timer-display">
+                            <div class="timer">
+                                <i class="fas fa-clock"></i> White: <span id="whiteTime">10:00</span>
+                            </div>
+                            <div class="timer">
+                                <i class="fas fa-clock"></i> Black: <span id="blackTime">10:00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="move-history">
+                        <h3><i class="fas fa-history"></i> Move History</h3>
+                        <div id="moveList"></div>
+                    </div>
+                </div>
+
+                <div class="chess-board-wrapper">
+                    <div id="chessBoard3D"></div>
+                    <div class="camera-controls">
+                        <button onclick="flipBoard()"><i class="fas fa-sync"></i> Flip Board</button>
+                        <button onclick="saveGame()"><i class="fas fa-save"></i> Save Game</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lessons Section -->
+    <section id="lessons" class="lessons-section">
+        <div class="container">
+            <h2 class="section-title">Champion Training Programs</h2>
+            <p class="section-subtitle">Tailored lessons for every level</p>
+            
+            <div class="lessons-grid">
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Beginner Course</h3>
+                    <p class="price" style="font-size: 2rem; font-weight: bold; color: #4CAF50; margin: 15px 0;">₹3,500<span style="font-size: 1rem; font-weight: normal;">/month</span></p>
+                    <p>Learn the fundamentals of chess from scratch</p>
+                    <ul>
+                        <li><i class="fas fa-calendar"></i> <strong>2 Sessions per Week</strong></li>
+                        <li><i class="fas fa-clock"></i> <strong>45 Minutes per Session</strong></li>
+                        <li><i class="fas fa-laptop"></i> <strong>100% Online Classes</strong></li>
+                        <li><i class="fas fa-trophy"></i> <strong>Sunday Tournament</strong></li>
+                        <li><i class="fas fa-check"></i> Chess board setup & piece movements</li>
+                        <li><i class="fas fa-check"></i> Basic opening principles (Control center, Develop pieces)</li>
+                        <li><i class="fas fa-check"></i> Tactical patterns (Forks, Pins, Skewers)</li>
+                        <li><i class="fas fa-check"></i> Checkmate patterns (Back rank, Scholar's mate)</li>
+                        <li><i class="fas fa-check"></i> Basic endgames (King & Pawn, King & Queen)</li>
+                        <li><i class="fas fa-check"></i> Chess notation & game recording</li>
+                        <li><i class="fas fa-gift"></i> <strong>Free Demo Session</strong></li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="alert('Beginner Course:\n\n✓ 2 Sessions per Week\n✓ Sunday Tournament\n✓ Chess basics & piece movements\n✓ Opening principles\n✓ Tactical patterns\n✓ Checkmate techniques\n✓ Basic endgames\n✓ Notation system\n\nContact: +91 8688299136')">View Details</button>
+                </div>
+
+                <div class="lesson-card featured">
+                    <div class="badge">Most Popular</div>
+                    <div class="lesson-icon">
+                        <i class="fas fa-chess-knight"></i>
+                    </div>
+                    <h3>Intermediate Course</h3>
+                    <p class="price" style="font-size: 2rem; font-weight: bold; color: #fff; margin: 15px 0;">₹4,500<span style="font-size: 1rem; font-weight: normal;">/month</span></p>
+                    <p>Elevate your game to the next level</p>
+                    <ul>
+                        <li><i class="fas fa-calendar"></i> <strong>3 Sessions per Week</strong></li>
+                        <li><i class="fas fa-clock"></i> <strong>45 Minutes per Session</strong></li>
+                        <li><i class="fas fa-laptop"></i> <strong>100% Online Classes</strong></li>
+                        <li><i class="fas fa-trophy"></i> <strong>Sunday Tournament</strong></li>
+                        <li><i class="fas fa-check"></i> Advanced tactics (Discovered attacks, Double attacks)</li>
+                        <li><i class="fas fa-check"></i> Strategic planning (Pawn structure, Weak squares)</li>
+                        <li><i class="fas fa-check"></i> Opening repertoire (1.e4, 1.d4 systems)</li>
+                        <li><i class="fas fa-check"></i> Middle game strategies (Piece coordination)</li>
+                        <li><i class="fas fa-check"></i> Complex endgames (Rook & Pawn, Minor pieces)</li>
+                        <li><i class="fas fa-check"></i> Game analysis & review</li>
+                        <li><i class="fas fa-gift"></i> <strong>Free Demo Session</strong></li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="alert('Intermediate Course:\n\n✓ 3 Sessions per Week\n✓ Sunday Tournament\n✓ Advanced tactical patterns\n✓ Strategic planning\n✓ Opening repertoire\n✓ Middle game mastery\n✓ Complex endgames\n✓ Game analysis\n\nContact: +91 8688299136')">View Details</button>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Advanced Course</h3>
+                    <p class="price" style="font-size: 2rem; font-weight: bold; color: #4CAF50; margin: 15px 0;">₹6,000<span style="font-size: 1rem; font-weight: normal;">/month</span></p>
+                    <p>Master-level training and preparation</p>
+                    <ul>
+                        <li><i class="fas fa-calendar"></i> <strong>3 Sessions per Week</strong></li>
+                        <li><i class="fas fa-clock"></i> <strong>45 Minutes per Session</strong></li>
+                        <li><i class="fas fa-laptop"></i> <strong>100% Online Classes</strong></li>
+                        <li><i class="fas fa-trophy"></i> <strong>Saturday & Sunday Tournament</strong></li>
+                        <li><i class="fas fa-check"></i> Deep positional analysis & evaluation</li>
+                        <li><i class="fas fa-check"></i> Tournament preparation & opening theory</li>
+                        <li><i class="fas fa-check"></i> Psychological training & time management</li>
+                        <li><i class="fas fa-check"></i> Master-level endgame techniques</li>
+                        <li><i class="fas fa-check"></i> Computer analysis & database study</li>
+                        <li><i class="fas fa-check"></i> Personal 1-on-1 coaching sessions</li>
+                        <li><i class="fas fa-gift"></i> <strong>Free Demo Session</strong></li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="alert('Advanced Course:\n\n✓ 4 Sessions per Week\n✓ Sunday Tournament\n✓ Deep positional analysis\n✓ Tournament preparation\n✓ Psychological training\n✓ Master endgames\n✓ Computer analysis\n✓ Personal coaching\n\nContact: +91 8688299136')">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Puzzles Section -->
+    <section id="puzzles" class="puzzles-section">
+        <div class="container">
+            <h2 class="section-title">Daily Chess Puzzles</h2>
+            <p class="section-subtitle">Sharpen your tactical skills</p>
+            
+            <div class="puzzles-grid" id="puzzlesGrid">
+                <!-- Puzzles will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Students Section -->
+    <section id="students" class="students-section">
+        <div class="container">
+            <h2 class="section-title">Student Success Stories</h2>
+            <p class="section-subtitle">Achievements of our chess champions</p>
+            
+            <div class="students-grid">
+                <div class="student-card">
+                    <img src="https://ui-avatars.com/api/?name=Arjun+Kumar&size=200&background=667eea&color=fff" alt="Student">
+                    <h3>Arjun Kumar</h3>
+                    <p class="rating"><i class="fas fa-star"></i> Rating: 2050</p>
+                    <p>"Won School Level Championship!"</p>
+                </div>
+                <div class="student-card">
+                    <img src="https://ui-avatars.com/api/?name=Priya+Sharma&size=200&background=764ba2&color=fff" alt="Student">
+                    <h3>Priya Sharma</h3>
+                    <p class="rating"><i class="fas fa-star"></i> Rating: 2200</p>
+                    <p>"Town Level Champion 2024!"</p>
+                </div>
+                <div class="student-card">
+                    <img src="https://ui-avatars.com/api/?name=Rahul+Reddy&size=200&background=f093fb&color=fff" alt="Student">
+                    <h3>Rahul Reddy</h3>
+                    <p class="rating"><i class="fas fa-star"></i> Rating: 1950</p>
+                    <p>"School Champion - Improved 500 points!"</p>
+                </div>
+                <div class="student-card">
+                    <img src="https://ui-avatars.com/api/?name=Sneha+Patel&size=200&background=4CAF50&color=fff" alt="Student">
+                    <h3>Sneha Patel</h3>
+                    <p class="rating"><i class="fas fa-star"></i> Rating: 2150</p>
+                    <p>"Town Level Runner-up!"</p>
+                </div>
+                <div class="student-card">
+                    <img src="https://ui-avatars.com/api/?name=Karthik+Rao&size=200&background=FF9800&color=fff" alt="Student">
+                    <h3>Karthik Rao</h3>
+                    <p class="rating"><i class="fas fa-star"></i> Rating: 2300</p>
+                    <p>"District Champion - Best Player Award!"</p>
+                </div>
+                <div class="student-card">
+                    <img src="https://ui-avatars.com/api/?name=Ananya+Singh&size=200&background=E91E63&color=fff" alt="Student">
+                    <h3>Ananya Singh</h3>
+                    <p class="rating"><i class="fas fa-star"></i> Rating: 2100</p>
+                    <p>"School Level Winner - 3 Years Running!"</p>
+                </div>
+                <div class="student-card">
+                    <img src="https://ui-avatars.com/api/?name=Vikram+Joshi&size=200&background=9C27B0&color=fff" alt="Student">
+                    <h3>Vikram Joshi</h3>
+                    <p class="rating"><i class="fas fa-star"></i> Rating: 2250</p>
+                    <p>"Town Level Champion - Undefeated!"</p>
+                </div>
+                <div class="student-card">
+                    <img src="https://ui-avatars.com/api/?name=Meera+Nair&size=200&background=00BCD4&color=fff" alt="Student">
+                    <h3>Meera Nair</h3>
+                    <p class="rating"><i class="fas fa-star"></i> Rating: 2180</p>
+                    <p>"School & Town Double Champion!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Start your chess journey today</p>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p><a href="mailto:bhargavi.itpro@gmail.com" style="color: white; text-decoration: none;">bhargavi.itpro@gmail.com</a></p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p><a href="https://wa.me/918688299136" target="_blank" style="color: white; text-decoration: none;">+91 8688299136</a></p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-user"></i>
+                        <div>
+                            <h4>Coach</h4>
+                            <p>Bhargavi</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
+                    <input type="text" id="contactName" placeholder="Your Name" required>
+                    <input type="email" id="contactEmail" placeholder="Your Email" required>
+                    <input type="tel" id="contactPhone" placeholder="Phone Number" required>
+                    <select id="contactCourse" required>
+                        <option value="">Select Course Level</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                    <textarea id="contactMessage" placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Future Champs Chess Academy. All rights reserved.</p>
+            <p>Empowering chess players worldwide</p>
+        </div>
+    </footer>
+
+    <!-- Login Section -->
+    <section id="login" class="login-section">
+        <div class="container">
+            <h2 class="section-title">Login Portal</h2>
+            <p class="section-subtitle">Access your account</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1000px; margin: 0 auto;">
+                <!-- Student Login -->
+                <div class="login-container-box">
+                    <h3 style="text-align: center; color: #333; margin-bottom: 20px;">Student Login</h3>
+                    <form class="login-form" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Username</label>
+                            <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-sign-in-alt"></i> Student Login
+                        </button>
+                    </form>
+                    <p style="margin-top: 15px; color: #666; text-align: center; font-size: 14px;">
+                        Demo: student / chess123
+                    </p>
+                </div>
+
+                <!-- Coach Login -->
+                <div class="login-container-box">
+                    <h3 style="text-align: center; color: #333; margin-bottom: 20px;">Coach Login</h3>
+                    <form class="login-form" onsubmit="handleCoachLogin(event)">
+                        <div class="form-group">
+                            <label><i class="fas fa-user-tie"></i> Coach Username</label>
+                            <input type="text" id="coachUsername" placeholder="Enter coach username" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="coachPassword" placeholder="Enter password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-sign-in-alt"></i> Coach Login
+                        </button>
+                    </form>
+                    <p style="margin-top: 15px; color: #666; text-align: center; font-size: 14px;">
+                        Demo: coach / coach123
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
